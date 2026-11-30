@@ -1,1 +1,342 @@
+/* Réinitialisation basique */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
+header {
+    background-color: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Grille à 3 colonnes pour un centrage parfait */
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    gap: 20px;
+}
+
+/* --- Colonne Gauche : Logo agrandi --- */
+.nav-left {
+    justify-self: start;
+}
+
+.u-logo-image {
+    height: 52px;
+    width: auto;
+    display: block;
+}
+
+/* --- Colonne Centrale : Barre de recherche agrandie --- */
+.search-box {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    background-color: #f1f3f5;
+    border: 2px solid transparent;
+    border-radius: 30px;
+    padding: 12px 24px;
+    gap: 14px;
+    width: min(560px, 45vw);
+    transition: all 0.2s ease;
+}
+
+.search-box:focus-within {
+    background-color: #ffffff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.12);
+}
+
+.search-box button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Loupe agrandie */
+.search-box .u-image1 {
+    height: 22px;
+    width: 22px;
+    opacity: 0.65;
+    transition: opacity 0.2s;
+}
+
+.search-box button:hover .u-image1 {
+    opacity: 1;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    width: 100%;
+}
+
+.search-box input::placeholder {
+    color: #888;
+}
+
+/* --- Colonne Droite : Liens et Icônes agrandis --- */
+.nav-links {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333333;
+    font-weight: 500;
+    font-size: 17px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #007bff;
+}
+
+/* --- Menu déroulant "Sorties" --- */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 210px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+    list-style: none;
+    padding: 10px 0;
+    margin-top: 12px;
+}
+
+.dropdown::after {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 100%;
+    bottom: -18px;
+    left: 0;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content li a {
+    display: block;
+    padding: 12px 20px;
+    font-size: 16px;
+    color: #444;
+}
+
+.dropdown-content li a:hover {
+    background-color: #f8f9fa;
+    color: #007bff;
+}
+
+/* --- Icône Enveloppe & Profil agrandis --- */
+.icon-link .u-image1 {
+    height: 30px;
+    width: 30px;
+    display: block;
+    transition: transform 0.2s;
+}
+
+.icon-link .u-image1:hover {
+    transform: scale(1.1);
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    color: #495057;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.profile-link:hover {
+    background-color: #dee2e6;
+    border-color: #007bff;
+    transform: scale(1.06);
+}
+
+/* Si tu utilises une image (Option A) */
+.profile-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Si tu utilises l'icône SVG (Option B) */
+.profile-svg {
+    width: 26px;
+    height: 26px;
+}
+
+
+
+
+
+
+
+
+
+.accueil {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
+  color: black;
+  background-color: white;
+}
+
+.accueil h1,
+.accueil h2 {
+  margin-bottom: 20px;
+}
+
+/* Lien pour créer une sortie */
+.accueil > a {
+  display: inline-block;
+  border: 1px solid black;
+  padding: 10px 20px;
+  color: black;
+  text-decoration: none;
+}
+
+/* Trois sorties par ligne */
+.accueil section {
+  display: block;
+  margin-top: 35px;
+}
+
+/* Grande image dans chaque case */
+.accueil article img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Le titre occupe toute la ligne */
+.accueil section h2 {
+  margin-bottom: 15px;
+}
+
+.accueil .liste-sorties {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+  scroll-snap-type: x proximity;
+}
+
+.accueil .liste-sorties article {
+  flex: 0 0 300px;
+  max-width: 85%;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid black;
+  border-radius: 15px;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.accueil .liste-sorties img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Cadres des sorties */
+.accueil article {
+  padding: 0;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.accueil article h3,
+.accueil article p {
+  margin: 15px;
+}
+
+.pied-page {
+  border-top: 1px solid black;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Une sortie par ligne sur téléphone */
+@media (max-width: 600px) {
+  .accueil section {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-primary) var(--background-secondary);
+}
+
+/* WebKit browsers (Chrome, Edge, Brave, Opera, Safari) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: var(--background-secondary);
+  border-left: solid 1px var(--border-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 4px;
+  transition: background 175ms;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-heavy);
+}
+
+.accueil .liste-sorties {
+  padding-top: 12px;
+}
+
+.accueil .liste-sorties article {
+  transition: transform 0.2s ease;
+}
+
+.accueil .liste-sorties article:hover {
+  transform: translateY(-6px);
+}
+
+.accueil .liste-sorties {
+  scroll-snap-type: none;
+}
