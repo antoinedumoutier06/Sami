@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer une sortie</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles_creer.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="accueil.html">
+                    <img src="images/0000.png" alt="Logo" class="u-logo-image u-logo-image-1">
+                </a>
+            </div>
+
+            <div class="search-box">
+                <button type="submit"><img src="images/loupe-arrondie.png" alt="Rechercher" class="u-image1"></button>
+                <input type="text" placeholder="Rechercher une sortie...">
+            </div>
+
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Sorties ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">Mes sorties</a></li>
+                        <li><a href="#">Sorties Amis</a></li>
+                        <li><a href="#">Sorties publiques</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#" class="icon-link">
+                        <img src="images/enveloppe.png" alt="Messages" class="u-image1">
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="profile-link" aria-label="Mon profil">
+                        <img src="images/profil.avif" alt="Photo de profil" class="profile-icon">
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Créer une nouvelle sortie</h1>
+
+        <form class="creer-layout" action="#" method="post">
+            <div class="creer-card">
+                <div class="creer-grid">
+                    <!-- Colonne gauche : Détails et Localisation -->
+                    <div class="creer-col-gauche">
+                        <section class="form-section">
+                            <h2>Détails de la Sortie</h2>
+
+                            <div class="form-group">
+                                <label for="nom-evenement">Nom de l'événement</label>
+                                <input type="text" id="nom-evenement" name="nom_evenement" placeholder="e.g., Pique-nique au Parc" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="type-activite">Type d'activité</label>
+                                <select id="type-activite" name="type_activite">
+                                    <option value="" selected disabled>e.g., Restaurant, Cinéma, Randonnée</option>
+                                    <option value="restaurant">Restaurant</option>
+                                    <option value="cinema">Cinéma</option>
+                                    <option value="randonnee">Randonnée</option>
+                                    <option value="sport">Sport</option>
+                                    <option value="bar">Bar</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="date-sortie">Date</label>
+                                    <input type="date" id="date-sortie" name="date_sortie">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="heure-debut">Heure de début</label>
+                                    <input type="time" id="heure-debut" name="heure_debut">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <textarea id="description" name="description" rows="4" placeholder="e.g., Détails, ce qu'il faut apporter..."></textarea>
+                            </div>
+                        </section>
+
+                        <section class="form-section">
+                            <h2>Localisation</h2>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="lieu">Lieu</label>
+                                    <input type="text" id="lieu" name="lieu" placeholder="e.g., Parc des Buttes-Chaumont">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="code-postale">Code Postale</label>
+                                    <input type="text" id="code-postale" name="code_postale" placeholder="06100">
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Colonne droite : Participants + Actions -->
+                    <div class="creer-col-droite">
+                        <section class="form-section participants-section">
+                            <h2>Participants</h2>
+
+                            <div class="form-group">
+                                <label for="recherche-amis">Inviter des amis</label>
+                                <div class="invite-input-group">
+                                    <input type="text" id="recherche-amis" placeholder="Tape des amis ou sélectionnent...">
+                                    <button type="button" class="btn-ajouter-ami" aria-label="Ajouter un ami">+</button>
+                                </div>
+
+                                <ul class="amis-dropdown" aria-label="Liste d'amis suggérés">
+                                    <li class="ami-item is-selected">
+                                        <img src="images/profil.png" alt="Sarah M." class="ami-avatar">
+                                        <span class="ami-nom">Sarah M.</span>
+                                    </li>
+                                    <li class="ami-item">
+                                        <img src="images/profil.png" alt="Thomas G." class="ami-avatar">
+                                        <span class="ami-nom">Thomas G.</span>
+                                    </li>
+                                    <li class="ami-item">
+                                        <img src="images/profil.png" alt="Carnoa N." class="ami-avatar">
+                                        <span class="ami-nom">Carnoa N.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="invites-selectionnes" id="invites-selectionnes"></div>
+                        </section>
+
+                        <div class="creer-actions">
+                            <button type="submit" class="btn-creer">CRÉER LA SORTIE</button>
+                            <a href="accueil.html" class="btn-annuler">Annuler</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

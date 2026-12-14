@@ -1,3 +1,6 @@
+html {
+    scrollbar-gutter: stable;
+}
 /* Réinitialisation basique */
 * {
     margin: 0;
@@ -201,14 +204,6 @@ header {
     width: 26px;
     height: 26px;
 }
-
-
-
-
-
-
-
-
 
 .accueil {
   max-width: 1100px;
