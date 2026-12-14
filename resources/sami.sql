@@ -71,6 +71,15 @@ CREATE TABLE participer (
     PRIMARY KEY (par_uti_id, par_sor_id)
 );
 
+CREATE USER IF NOT EXISTS 'gestion'@'localhost' IDENTIFIED BY 'Sami06%';
 
+GRANT SELECT, INSERT, UPDATE, DELETE ON sami.* TO 'gestion'@'localhost';
 
+FLUSH PRIVILEGES;
+
+CREATE USER IF NOT EXISTS 'gestion'@'%' IDENTIFIED BY 'Sami06%';
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON sami.* TO 'gestion'@'%';
+
+FLUSH PRIVILEGES;
 
