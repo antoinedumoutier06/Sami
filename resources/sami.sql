@@ -29,23 +29,6 @@ CREATE TABLE etat (
 );
 
 
-CREATE TABLE sortie (
-    sor_id INTEGER PRIMARY KEY AUTO_INCREMENT,
-    sor_nom VARCHAR(50),
-    sor_description VARCHAR(300),
-    sor_date DATE,
-    sor_lieu_id INTEGER REFERENCES lieu (lieu_id),
-    sor_type_id INTEGER REFERENCES type_activite (type_id),
-    sor_etat_id INTEGER REFERENCES etat (etat_id)
-);
-
-
-CREATE TABLE profil (
-    pro_id INTEGER PRIMARY KEY AUTO_INCREMENT,
-    pro_libelle VARCHAR(30)
-);
-
-
 CREATE TABLE utilisateur (
     uti_id INTEGER PRIMARY KEY AUTO_INCREMENT,
     uti_mdp VARCHAR(30),
@@ -55,6 +38,21 @@ CREATE TABLE utilisateur (
     uti_email VARCHAR(50)
 );
 
+CREATE TABLE sortie (
+    sor_id INTEGER PRIMARY KEY AUTO_INCREMENT,
+    sor_nom VARCHAR(50),
+    sor_description VARCHAR(300),
+    sor_date DATE,
+    sor_id_createur INTEGER REFERENCES utilisateur (uti_id),
+    sor_lieu_id INTEGER REFERENCES lieu (lieu_id),
+    sor_type_id INTEGER REFERENCES type_activite (type_id),
+    sor_etat_id INTEGER REFERENCES etat (etat_id)
+);
+
+CREATE TABLE profil (
+    pro_id INTEGER PRIMARY KEY AUTO_INCREMENT,
+    pro_libelle VARCHAR(30)
+);
 
 CREATE TABLE authentifier (
     auth_uti_id INTEGER REFERENCES utilisateur (uti_id),
@@ -63,13 +61,13 @@ CREATE TABLE authentifier (
     PRIMARY KEY (auth_uti_id, auth_pro_id)
 );
 
-
 CREATE TABLE participer (
     par_uti_id INTEGER REFERENCES utilisateur (uti_id),
     par_sor_id INTEGER REFERENCES sortie (sor_id),
     par_date_ajout DATE,
     PRIMARY KEY (par_uti_id, par_sor_id)
 );
+
 
 CREATE USER IF NOT EXISTS 'gestion'@'localhost' IDENTIFIED BY 'Sami06%';
 
